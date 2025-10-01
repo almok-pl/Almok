@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANTEX Finance Internationale - Szybkie Pożyczki Prywatne</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a3a6c;
+            --secondary: #e63946;
+            --accent: #2a9d8f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), #0a2540);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .contact-header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+        }
+        
+        .contact-header a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+        
+        .contact-header a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 58, 108, 0.85), rgba(26, 58, 108, 0.9)), url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .highlight {
+            background-color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 1rem 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+        }
+        
+        .cta-button:hover {
+            background-color: #c1121f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.6);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #6c757d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            background-color: #f8f9fa;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .testimonial-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .testimonial-content {
+            padding: 1.5rem;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #495057;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        
+        .process-step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 0 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary), #0a2540);
+            color: white;
+            text-align: center;
+        }
+        
+        .contact h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .contact-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+        
+        .contact-method a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .contact-method a:hover {
+            color: var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Bank Logos */
+        .bank-logos {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+        
+        .bank-logo {
+            height: 40px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+        
+        .bank-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        
+        /* Locations */
+        .locations {
+            padding: 3rem 0;
+            background-color: var(--light);
+            text-align: center;
+        }
+        
+        .locations-grid {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .location-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            min-width: 250px;
+        }
+        
+        .location-flag {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .contact-header {
+                align-items: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+            }
+            
+            .contact-methods {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .locations-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h1>VANTEX Finance Internationale</h1>
+                </div>
+                <div class="contact-header">
+                    <a href="mailto:kredyt@finanse-kd.net">
+                        <i class="fas fa-envelope"></i>
+                        kredyt@finanse-kd.net
+                    </a>
+                    <a href="https://wa.me/447391771401">
+                        <i class="fab fa-whatsapp"></i>
+                        +44 7391771401
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Szybkie i Skuteczne Pożyczki Prywatne</h2>
+            <p>Otrzymaj pożyczkę osobistą od 3 000 zł do 3 000 000 zł w mniej niż 15 minut, bez zbędnych formalności.</p>
+            <div class="highlight">
+                <i class="fas fa-bolt"></i> Decyzja w 5 minut - Natychmiastowy przelew
+            </div>
+            <br>
+            <a href="https://wa.me/447391771401" class="cta-button">
+                <i class="fab fa-whatsapp"></i> Poproś o pożyczkę teraz
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dlaczego Wybrać VANTEX Finance?</h2>
+                <p>Oferujemy innowacyjne rozwiązania pożyczkowe dostosowane do Twoich pilnych potrzeb finansowych.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Wyjątkowa Szybkość</h3>
+                    <p>Decyzja o pożyczce w 5 minut i natychmiastowy przelew w mniej niż 15 minut.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-euro-sign"></i>
+                    </div>
+                    <h3>Elastyczne Kwoty</h3>
+                    <p>Od 3 000 zł do 3 000 000 zł w zależności od Twoich potrzeb i zdolności spłaty.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Całkowita Poufność</h3>
+                    <p>Twoje dane są chronione i nie przeprowadzamy żadnych zapytań kredytowych.</p>
+                </div>
+            </div>
+            
+            <!-- Bank Logos -->
+            <div class="bank-logos">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Visa_2014_logo_detail.svg/800px-Visa_2014_logo_detail.svg.png" alt="Visa" class="bank-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard" class="bank-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Logo_paypal_2014.svg/1280px-Logo_paypal_2014.svg.png" alt="PayPal" class="bank-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/HSBC_logo_%282018%29.svg/2560px-HSBC_logo_%282018%29.svg.png" alt="HSBC" class="bank-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/fr/thumb/c/c5/Logo_Banque_Populaire.svg/1280px-Logo_Banque_Populaire.svg.png" alt="Banque Populaire" class="bank-logo">
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section class="locations">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nasze Lokalizacje</h2>
+                <p>Działamy w całej Europie, aby służyć Ci najlepiej</p>
+            </div>
+            
+            <div class="locations-grid">
+                <div class="location-card">
+                    <div class="location-flag">🇫🇷</div>
+                    <h3>Francja</h3>
+                    <p>Paryż</p>
+                    <p>Obsługa klientów francuskojęzycznych</p>
+                </div>
+                
+                <div class="location-card">
+                    <div class="location-flag">🇩🇪</div>
+                    <h3>Niemcy</h3>
+                    <p>Berlin</p>
+                    <p>Obsługa klientów niemieckojęzycznych</p>
+                </div>
+                
+                <div class="location-card">
+                    <div class="location-flag">🇵🇱</div>
+                    <h3>Polska</h3>
+                    <p>Warszawa</p>
+                    <p>Obsługa klientów polskojęzycznych</p>
+                </div>
+                
+                <div class="location-card">
+                    <div class="location-flag">🇪🇺</div>
+                    <h3>Usługi Międzynarodowe</h3>
+                    <p>Cała Europa</p>
+                    <p>Przelewy do każdego kraju w Europie</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Opinie Naszych Klientów</h2>
+                <p>Poznaj doświadczenia naszych zadowolonych klientów, którzy szybko otrzymali swoje pożyczki.</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <img src="1000096375.jpg" alt="Opinia Czesław" class="testimonial-img">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">"To był jak moje urodziny, ponieważ od dawna szukałem pożyczki. Przelew został przetworzony pomyślnie - środki zostały przekazane. Bardzo dziękuję!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Czesław" class="author-avatar">
+                            <div class="author-info">
+                                <h4>Czesław</h4>
+                                <p>Pożyczka 10 000 zł</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <img src="1000094566.jpg" alt="Opinia Patrycja" class="testimonial-img">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">"Potwierdzam otrzymanie przelewu 35 000 zł - mój bank właśnie to potwierdził. Dziękuję za szybką reakcję. Gorąco polecam!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Patrycja" class="author-avatar">
+                            <div class="author-info">
+                                <h4>Patrycja Rupar</h4>
+                                <p>Pożyczka 35 000 zł</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Opinia fikcyjna" class="testimonial-img">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">"Niesamowita usługa! Otrzymałem 50 000 zł w zaledwie 10 minut. Proces był prosty i bezproblemowy. Polecam VANTEX wszystkim!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Marcin" class="author-avatar">
+                            <div class="author-info">
+                                <h4>Marcin Nowak</h4>
+                                <p>Pożyczka 50 000 zł</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Jak Otrzymać Swoją Pożyczkę</h2>
+                <p>Nasz prosty i szybki proces w zaledwie 3 krokach.</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <h3>Skontaktuj Się z Nami</h3>
+                    <p>Wyślij nam wiadomość WhatsApp ze swoimi danymi kontaktowymi i żądaną kwotą.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <h3>Szybka Weryfikacja</h3>
+                    <p>Oceniamy Twoją prośbę i udzielamy odpowiedzi w mniej niż 5 minut.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Otrzymanie Środków</h3>
+                    <p>Po zatwierdzeniu przelew jest realizowany natychmiast na Twoje konto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <h2>Gotowy, Aby Otrzymać Swoją Pożyczkę?</h2>
+            <p>Skontaktuj się z nami teraz przez WhatsApp lub e-mail, aby uzyskać natychmiastową odpowiedź. Nasz zespół jest dostępny 24/7.</p>
+            
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <i class="fab fa-whatsapp contact-icon"></i>
+                    <a href="https://wa.me/447391771401">+44 7391771401</a>
+                    <p>Natychmiastowa odpowiedź</p>
+                </div>
+                
+                <div class="contact-method">
+                    <i class="fas fa-envelope contact-icon"></i>
+                    <a href="mailto:kredyt@finanse-kd.net">kredyt@finanse-kd.net</a>
+                    <p>Odpowiedź w ciągu godziny</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>VANTEX Finance</h3>
+                    <p>Szybka i niezawodna usługa pożyczek prywatnych na Twoje pilne potrzeby finansowe.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Szybkie Linki</h3>
+                    <ul>
+                        <li><a href="#">Strona Główna</a></li>
+                        <li><a href="#">O Nas</a></li>
+                        <li><a href="#">Usługi</a></li>
+                        <li><a href="#">Opinie</a></li>
+                        <li><a href="#">Kontakt</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontakt</h3>
+                    <ul>
+                        <li><i class="fab fa-whatsapp"></i> +44 7391771401</li>
+                        <li><i class="fas fa-envelope"></i> kredyt@finanse-kd.net</li>
+                        <li><i class="fas fa-clock"></i> Dostępne 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 VANTEX Finance Internationale. Wszelkie prawa zastrzeżone.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
